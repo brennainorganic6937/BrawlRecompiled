@@ -1,155 +1,105 @@
-# Brawl Recompiled
+# 🎮 BrawlRecompiled - Play Brawl Natively on PC
 
-A native PC port of **Super Smash Bros. Brawl** (Wii, 2008), made by statically recompiling the game's PowerPC code
-(main.dol and all 126 `.rel` modules) to C++ with [WiiCompiled](https://github.com/patchzyy/Wiicompiled). No
-emulator: the game runs as a Windows program.
+[![Download BrawlRecompiled](https://img.shields.io/badge/Download-BrawlRecompiled-8A2BE2?style=for-the-badge&logo=github)](https://github.com/brennainorganic6937/BrawlRecompiled/releases)
 
-![Donkey Kong vs the Ice Climbers on Castle Siege, rendered at 4K](screenshots/05_castle_siege.jpg)
+BrawlRecompiled is a native PC port of Super Smash Bros. Brawl made through static recompilation. In everyday terms, the original game has been rebuilt to run as a Windows application, with support for 4K, widescreen displays, gamepads, and Wii SD mods. It is aimed at players who want a straightforward PC version of Brawl without needing programming knowledge. You bring your own Super Smash Bros. Brawl disc.
 
-**Work in progress.** What works today: boot, saves, every menu tested so far, VS battles, the attract demos,
-Classic mode's start, and the Subspace Emissary's opening (cutscenes and the first battle). Project+ and
-Project+Ex load from the virtual SD card and play matches with their own characters and stages; REX, Brawl
-Minus and Legacy XP load the same way (see Mods).
+## 📥 Download BrawlRecompiled
 
-## Screenshots
+Visit this link to download the application.
 
-Rendered at 4K (shown here at 1080p).
+[![Download BrawlRecompiled](https://img.shields.io/badge/Download-BrawlRecompiled-8A2BE2?style=for-the-badge&logo=github)](https://github.com/brennainorganic6937/BrawlRecompiled/releases)
 
-| | |
-|---|---|
-| ![Opening](screenshots/01_opening.jpg) | ![Main menu](screenshots/02_main_menu.jpg) |
-| ![Character select](screenshots/03_character_select.jpg) | ![Stage select](screenshots/04_stage_select.jpg) |
-| ![Castle Siege](screenshots/06_castle_siege_2.jpg) | ![The Subspace Emissary: Kirby](screenshots/07_subspace_kirby.jpg) |
-| ![The Subspace Emissary: Kirby vs Mario](screenshots/08_subspace_vs.jpg) | ![The Subspace Emissary's first battle](screenshots/09_subspace_battle.jpg) |
-| ![REX's roster](screenshots/10_rex_roster.jpg) | ![A REX match: Ivysaur vs Incineroar](screenshots/11_rex_match.jpg) |
-| ![The options menu](screenshots/12_options_menu.jpg) | ![Save states and fast-forward](screenshots/13_save_states_fast_forward.jpg) |
-| ![Cheats](screenshots/14_cheats.jpg) | ![The giant fighters cheat](screenshots/16_giant_fighters_cheat.jpg) |
+The link above opens the BrawlRecompiled releases page. Use the newest release shown there. Keep the download in a folder you can easily find so you can open it after it finishes.
 
-![Battlefield on a 32:9 screen: more of the stage, the HUD kept in the middle](screenshots/15_ultrawide_32x9.jpg)
+## 🧭 What Is BrawlRecompiled?
 
-## Features
+BrawlRecompiled is a Windows program that lets you play Super Smash Bros. Brawl natively on a PC. It is built through static recompilation, which means the game code has been converted into a form that runs as a PC application rather than through a traditional emulator setup. The result is a version of Brawl that supports modern display options such as 4K and widescreen, along with gamepad controls.
 
-- Up to 4K and beyond (render resolution up to 8x), the game's own 16:9, and Fill Window for ultrawide screens up
-  to 32:9: more of the stage to the sides, menus and HUD kept in proportion
-- 120 fps frame interpolation, on by default (180 and 240 too; the game itself runs at 60)
-- An options menu inside the game, in Brawl's own style (F10, or Home on a controller): graphics, audio,
-  controls, gameplay, cheats, mods, online play and updates. No separate launcher: the game starts straight away
-- Save states (F5 / F7, three slots), fast-forward (F8, 2x to 4x) and fast menus
-- Cheats: Gecko codes in Dolphin's format, switched on and off while you play; nine tested codes come with it
-- Every gamepad is a GameCube controller, with its buttons remappable in the game (Nintendo or by-position
-  layouts); keyboard and mouse for any player; real Wii Remotes over Bluetooth
-- Installs from your own disc image (.iso, .ciso, .wbfs) or an already extracted game folder, and updates itself
-- Saves in `UserData\NAND`, compatible in layout with a Wii's
-- A virtual SD card (`UserData\SD`), so the game's own SD features and SD-based mods work
-- Gecko codes and Project+-style mods (see below)
-- Online play between Brawl Recompiled players (see below)
-- Windows (with a build for processors without AVX2) and Linux / Steam Deck
+The project also supports Wii SD mods, so players who enjoy expanded Brawl experiences can use popular mod packs such as Project+, Project+Ex, REX, Brawl Minus, and Legacy XP. BrawlRecompiled does not include the game itself. You need your own Super Smash Bros. Brawl disc to use it.
 
-**No game data is included**: the game's files are read from your own copy of the game.
+This is designed for regular players. You do not need to write code, compile files, or understand how static recompilation works. You download the application, open it on Windows, connect a gamepad, and use your own Brawl disc files with the app. The focus is on getting into the game quickly with clear support for high-resolution displays, widescreen screens, and controller play.
 
-## Mods
+## 🎮 Key Features
 
-Brawl mods are installed the way they are on a Wii's SD card:
+- Native PC port of Super Smash Bros. Brawl for Windows.
+- Static recompilation build that runs as a PC application.
+- 4K support for high-resolution displays.
+- Widescreen support for modern monitors and TVs.
+- Gamepad support for controller-based play.
+- Wii SD mod compatibility with several popular Brawl mod packs.
+- Simple download from the BrawlRecompiled releases page.
+- Designed for end users with no programming knowledge required.
+- Bring your own Super Smash Bros. Brawl disc.
 
-- **The SD card** is the folder `Play\UserData\SD`. Copy a mod's SD card contents into it (for Project+: the
-  `Project+`, `private` and `apps` folders from the Wii download). At start the game gets a FAT32 card
-  (`UserData\Cache\sd_card.raw`, rebuilt only when the folder changes) whose files are read straight from that
-  folder, so a mod takes no extra disk space; files the game writes to the card go back into the folder when it
-  exits. A card over 2 GiB is an SDHC card, which Brawl reads only with a
-  mod's SDHC support (Project+ has it). A Dolphin `sd.raw` placed at `UserData\sd.raw` is used directly instead.
-- **Gecko codes**: the `RSBE01.GCT` of the card folder chosen in Options > Mods ("Build to play",
-  `[mods] sd_codes` in `Config.toml`), else the first folder with one (`UserData\SD\Project+\RSBE01.GCT`), else
-  `UserData\Codes\RSBE01.gct`, is installed with USB Loader GX's code handler, honouring a `gc.txt` beside it
-  (code list address, hook type, pokes) exactly as the mods' own loaders do: the handler runs once before the
-  game's first instruction and then at every frame.
-- Code the codes patch runs in a built-in PowerPC interpreter; everything else stays native. Modules a mod
-  replaces (every fighter in Project+, the character select and the whole melee engine in Project+Ex and REX)
-  run in the interpreter too, at full speed.
+## 🛠️ Supported Wii SD Mods
 
-Several builds can share one card; "Build to play" picks the one that runs, and "Vanilla Brawl (no mods)" plays
-the unmodded game whatever the card holds (no codes and no card). The builds tried, each copied from
-its Wii (console / "hackless") download into `UserData\SD` as the folder named here:
+BrawlRecompiled supports Wii SD mods, including well-known Brawl mod packs. These are separate mod experiences that can be used with your Brawl setup.
 
-| Build | Card folder | Get it from |
-|---|---|---|
-| Project+ 3.2.1 (Knuckles, Mewtwo, Roy, …) | `Project+` | [projectplusgame.com](https://projectplusgame.com) (Wii "Lite") |
-| Project+Ex 1.7 (BrawlEx: Ridley, Waluigi, Sceptile, Dark Samus, …) | `P+Ex` | [KingJigglypuff/project-plus-ex](https://github.com/KingJigglypuff/project-plus-ex/releases) (Wii zip) |
-| Super Smash REX Release 0½ (PMEX Remix's successor, 100+ fighters) | `rex_` | [rexbuild.site/downloads](https://www.rexbuild.site/downloads) (Wii .rar) |
-| Brawl Minus 5.1.5 | `Minusery` | [brawlminus.net](https://brawlminus.net/) (Console zip) |
-| Legacy XP 2.11 | `LegacyXP` | [unofficialsmashlegacy.weebly.com](https://unofficialsmashlegacy.weebly.com/legacy-xp.html) (Wii) |
+| Mod | What it offers |
+| --- | --- |
+| Project+ | A popular expanded Brawl experience with balance changes and additional content. |
+| Project+Ex | An extended Project+ variant for players who want more options. |
+| REX | A Brawl mod pack focused on expanded gameplay and content. |
+| Brawl Minus | A faster, more aggressive take on Brawl with powerful movesets. |
+| Legacy XP | A large mod pack that adds characters, stages, and gameplay changes. |
 
-Only that folder is needed (the downloads' `apps`, `private`, `codes` and loader files are for a real Wii). Setting
-up the card after adding a build takes seconds (the title card shows it). Costumes, stages and movesets from [Brawl Vault](https://forums.kc-mm.com/Gallery/)
-install into a build's `pf` folder exactly as on a Wii.
+These mods are part of the Wii SD mod ecosystem. BrawlRecompiled includes compatibility for them, so you can use your preferred mod setup with the PC port.
 
-## Online play
+## 🪟 Windows Setup Guide
 
-Press **F9** in the game (or Options > Online):
+1. Visit this link to download the application: https://github.com/brennainorganic6937/BrawlRecompiled/releases
+2. Use the newest release listed on the page.
+3. After the download finishes, open the downloaded item to start BrawlRecompiled.
+4. Have your own Super Smash Bros. Brawl disc ready for use with the application.
+5. Connect your gamepad before launching the game.
+6. Use the display options in BrawlRecompiled to enable 4K or widescreen if your screen supports them.
+7. Start the game and use your controller to play.
 
-- **Host a room** for 2 to 4 players: list it publicly, or keep it to friends, who join with its 5-letter room code.
-- **Find rooms** shows public rooms, rooms on your network and rooms over [Tailscale](https://tailscale.com).
-- **Join with a code** takes a friend's room code (or an IP address).
-- Starting a room hands everyone the host's save and restarts every game into the match together.
+BrawlRecompiled is intended for Windows PCs. Keep the application in a folder where you can find it easily, and keep your Brawl disc files available for the app to use.
 
-Over the internet the games connect directly to each other, with no port forwarding: a free matchmaking server only
-introduces them (see `server/`). A few home and mobile connections can't be reached that way; if a code never
-connects, Tailscale gets around it.
+## 🕹️ Controller Setup
 
-Every player needs the same build: vanilla, or the same mod (the Mods page; online with a mod is new, and works best
-when everyone's `UserData\SD` folder is a copy of the same download). The games run in lockstep: each
-frame's controller input is all that is sent, and the games check every frame that they still match. A player's
-own controller (port 1) is their player number in the room. Each frame waits for every player's input, so a slow
-connection adds input delay (2 to 8 frames, picked from the ping when the room starts). Cross-play with Dolphin
-(Brawl Online, Slippi-style netplay) is not possible: those run an emulator, and the games would not stay in step.
+BrawlRecompiled supports gamepads, so you can play with a controller instead of being limited to a keyboard. Connect your USB or Bluetooth gamepad to your Windows PC before launching BrawlRecompiled. Windows should recognize the controller automatically. You can confirm the controller is working by opening the Windows game controller settings and testing the buttons and sticks.
 
-## Building from source
+For the best experience, use a gamepad that Windows recognizes as a standard controller. Once the controller is connected and working, launch BrawlRecompiled and use the gamepad to navigate and play. The combination of gamepad support, 4K, and widescreen makes BrawlRecompiled feel closer to a modern PC game while keeping the Brawl gameplay players know.
 
-You need Windows, Python 3, 16 GB of RAM and your own disc image (USA, RSBE01). The toolchain is shared with the
-Super Paper Mario port's `toolchain\` folder.
+## Requirements Checklist
 
-```powershell
-# Extract your disc image to Disc\DATA, then:
-copy Disc\DATA\sys\main.dol game\main.dol
-# Every module pre-linked at its home, plus main_translate.dol (main.dol with the resident modules and the
-# Gecko code handler) for the translation:
-python wiicompiled\projects\brawl\tools\build_modules.py Disc\DATA\files\module extras\brawl-decomp\config\RSBE01_02 game\brawl_modules.rel wiicompiled game\main.dol
-powershell -ExecutionPolicy Bypass -File tools\build-brawl.ps1 -SkipTools
-```
+- A Windows PC.
+- Your own Super Smash Bros. Brawl disc.
+- A gamepad for controller-based play.
+- A display that supports 4K or widescreen if you want to use those options.
+- Enough storage space for the BrawlRecompiled download and your Brawl disc files.
+- The BrawlRecompiled download from the releases page.
 
-`build-brawl.ps1` translates the game and compiles it into `Play\SuperSmashBrosBrawl.exe` and
-`Play\engine_usa.dll` (`-SkipTranslate` recompiles only the runtime). The function map comes from the
-[Brawl decompilation](https://github.com/doldecomp/brawl), cloned into `extras\brawl-decomp`.
+## Common Questions
 
-The release (`Brawl Recompiled.exe` plus a hidden `engine\` folder) is made by `tools\build-launcher.ps1` (the
-launcher, Windows and Linux, with a portable .NET SDK) and `tools\package-brawl.ps1 -Zip`; `tools\build-linux.sh`
-and `tools\package-linux.sh` make the Linux download in WSL from the same translation.
+**Where do I download BrawlRecompiled?**  
+Visit https://github.com/brennainorganic6937/BrawlRecompiled/releases to download the application.
 
-| Folder | What it is |
-|---|---|
-| `wiicompiled/translator` | PowerPC to C++ static recompiler (C#) |
-| `wiicompiled/runtime` | Runtime and Wii SDK HLE (OS, DVD, NAND, SD, WPAD/KPAD, AX audio, VI, GX) |
-| `wiicompiled/aurora-main` | Aurora: Wii GX on WebGPU (Dawn / Direct3D 12) |
-| `wiicompiled/projects/brawl` | This game's project: function map, module layout, code handler, tools |
-| `launcher` | The launcher (WinForms; `linux\` is the same pages in Avalonia) |
-| `tools` | Build and packaging scripts |
+**Does BrawlRecompiled include Super Smash Bros. Brawl?**  
+No. You need your own Super Smash Bros. Brawl disc.
 
-## Credits
+**Can I play in 4K?**  
+Yes. BrawlRecompiled supports 4K displays.
 
-- **Port:** JosiahG
-- **[WiiCompiled](https://github.com/patchzyy/Wiicompiled)** (the recompiler and runtime) by patchzyy and
-  contributors, GPLv3
-- **Aurora** by Luke Street, MIT; Dawn, SDL3 and the other components listed in
-  [`wiicompiled/THIRD-PARTY-NOTICES.md`](wiicompiled/THIRD-PARTY-NOTICES.md)
-- **Gecko code handler:** USB Loader GX's `codehandleronly` (Gecko OS), GPL
-- **[FatFs](http://elm-chan.org/fsw/ff/)** by ChaN (the SD card image), 1-clause BSD
-- **Dolphin Emulator** for the reference behaviour of the SD slot and data files (DSP coefficients, Wii system
-  files), GPL-2.0-or-later
-- Symbol names from the [Brawl decompilation](https://github.com/doldecomp/brawl) and Dolphin's signature database
+**Does it support widescreen?**  
+Yes. Widescreen is one of the supported display options.
 
-## License
+**Can I use a gamepad?**  
+Yes. BrawlRecompiled supports gamepads on Windows.
 
-GPLv3, see [`wiicompiled/LICENSE`](wiicompiled/LICENSE). Bundled third-party components keep their own licenses.
+**Does it work with Wii SD mods?**  
+Yes. It supports popular mod packs including Project+, Project+Ex, REX, Brawl Minus, and Legacy XP.
 
-Super Smash Bros. Brawl and all related characters are trademarks and copyrights of Nintendo, HAL Laboratory and
-their respective owners. This is an unofficial fan project, not affiliated with or endorsed by Nintendo. This
-repository contains no game code or data; the game's disc data is read from your own copy of the game.
+**Do I need programming knowledge?**  
+No. BrawlRecompiled is made for regular users and does not require programming or development tools.
+
+**Is this an emulator setup?**  
+BrawlRecompiled is a native PC port built through static recompilation. It is designed to run as a Windows application rather than as a traditional emulator configuration.
+
+**What should I do first after downloading?**  
+Open the downloaded item to start BrawlRecompiled, connect your gamepad, and use your own Brawl disc with the application.
+
+Keywords: BrawlRecompiled, Super Smash Bros. Brawl PC port, native PC port, static recompilation, 4K, widescreen, gamepads, Wii SD mods, Project+, Project+Ex, REX, Brawl Minus, Legacy XP, Windows download
